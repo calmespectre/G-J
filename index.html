@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Thousand Ways to Say I Love You ❤️</title>
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    background: #09030a;
+  }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .video-collage {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 2px;
+    background: #09030a;
+  }
+
+  .video-collage video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .95;
+    filter: brightness(.55) saturate(.85);
+    pointer-events: none;
+  }
+
+  .veil {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 45%, rgba(52, 9, 28, .55) 0%, rgba(24, 6, 16, .82) 45%, rgba(7, 2, 8, .95) 100%);
+  }
+
+  .scene {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: transparent;
+  }
+
+  .heading {
+    position: absolute;
+    top: 4%;
+    left: 0;
+    right: 0;
+    padding: 0 18px;
+    text-align: center;
+    color: #ffb4c7;
+    font-size: clamp(10px, 2.4vw, 17px);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    text-shadow: 0 0 24px rgba(255, 23, 68, .8);
+    opacity: 0;
+    animation: appear 2s ease .2s forwards;
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  .heart-area {
+    position: relative;
+    width: min(94vw, 84vh, 740px);
+    height: min(94vw, 84vh, 740px);
+    opacity: 0;
+    animation: appear 1.2s ease forwards;
+  }
+
+  .word {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    white-space: nowrap;
+    font-weight: 700;
+    line-height: 1;
+    color: #ff2d55;
+    text-shadow: 0 0 6px rgba(255, 23, 68, .95), 0 0 16px rgba(255, 0, 70, .6);
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    will-change: transform, opacity;
+    animation: assemble 2.4s cubic-bezier(.16, 1, .3, 1) forwards;
+    animation-delay: var(--delay);
+  }
+
+  .word.alt {
+    color: #ff7d99;
+    text-shadow: 0 0 6px rgba(255, 60, 110, .95), 0 0 18px rgba(255, 0, 90, .55);
+  }
+
+  .heart-area.complete .word {
+    animation: pulseWords 3.4s ease-in-out infinite;
+    animation-delay: var(--pulse);
+  }
+
+  .footer {
+    position: absolute;
+    bottom: 5%;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #e5a1b2;
+    font-size: clamp(9px, 2.2vw, 14px);
+    letter-spacing: 3px;
+    opacity: 0;
+    transition: opacity 1.6s ease;
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  .footer.show { opacity: 1; }
+
+  .particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #ff496f;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #ff1744;
+    animation: float 7s linear infinite;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  @keyframes assemble {
+    0% {
+      opacity: 0;
+      transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(.2) rotate(var(--rot));
+    }
+    60% { opacity: 1; }
+    100% {
+      opacity: 1;
+      transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1) rotate(0deg);
+    }
+  }
+
+  @keyframes pulseWords {
+    0%, 100% {
+      opacity: .55;
+      transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.09);
+    }
+  }
+
+  @keyframes appear {
+    to { opacity: 1; }
+  }
+
+  @keyframes float {
+    0%   { transform: translateY(110vh) scale(0); opacity: 0; }
+    20%  { opacity: .85; }
+    100% { transform: translateY(-10vh) scale(1.6); opacity: 0; }
+  }
+
+  @media (max-width: 640px) {
+    .video-collage {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+    }
+    .heading { letter-spacing: 3px; }
+  }
+
+  .music-widget {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 60;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .menu-toggle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 180, 199, .35);
+    background: rgba(20, 6, 12, .55);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: background .25s, transform .25s;
+  }
+
+  .menu-toggle span {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #ffb4c7;
+    display: block;
+    transition: background .25s;
+  }
+
+  .menu-toggle:hover {
+    background: rgba(60, 12, 28, .8);
+    transform: scale(1.06);
+  }
+
+  .menu-toggle.active span { background: #ff2d55; }
+
+  .menu-toggle.hint {
+    animation: hintPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes hintPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 45, 85, .65); }
+    50%      { box-shadow: 0 0 0 12px rgba(255, 45, 85, 0); }
+  }
+
+  .menu-panel {
+    position: absolute;
+    top: 54px;
+    right: 0;
+    width: 268px;
+    max-height: 72vh;
+    border-radius: 16px;
+    background: rgba(18, 5, 11, .93);
+    border: 1px solid rgba(255, 180, 199, .25);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .65);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    opacity: 0;
+    transform: translateY(-8px) scale(.96);
+    pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
+  }
+
+  .menu-panel.open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .track-list {
+    max-height: 210px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 180, 199, .4) transparent;
+  }
+
+  .track-list:empty::before {
+    content: "No music available";
+    display: block;
+    color: rgba(255, 180, 199, .5);
+    font-size: 12px;
+    text-align: center;
+    padding: 10px 0;
+  }
+
+  .track-item {
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: rgba(255, 255, 255, .04);
+    color: #f6d5de;
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background .2s, border-color .2s, color .2s;
+  }
+
+  .track-item:hover { background: rgba(255, 45, 85, .15); }
+
+  .track-item.active {
+    background: rgba(255, 45, 85, .28);
+    border-color: rgba(255, 45, 85, .6);
+    color: #fff;
+  }
+
+  .player-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 180, 199, .15);
+  }
+
+  .play-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #ff2d55, #ff7d99);
+    color: #fff;
+    font-size: 13px;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: filter .2s, transform .2s;
+  }
+
+  .play-btn:hover { filter: brightness(1.12); transform: scale(1.05); }
+
+  .now-playing {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    color: #ffb4c7;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .volume-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .volume-row input[type="range"] {
+    flex: 1;
+    accent-color: #ff2d55;
+    cursor: pointer;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="video-collage" id="videoCollage"></div>
+<div class="veil"></div>
+
+<div class="scene">
+  <div class="heart-area" id="heartArea"></div>
+  <div class="footer">&#10084; every single one means the same &#10084;</div>
+</div>
+
+<div class="music-widget">
+  <button class="menu-toggle" id="menuToggle" aria-label="Options">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="menu-panel" id="menuPanel">
+    <div class="track-list" id="trackList"></div>
+    <div class="player-controls">
+      <button class="play-btn" id="playPause">&#9654;</button>
+      <div class="now-playing" id="nowPlaying">No track selected</div>
+    </div>
+    <div class="volume-row">
+      <span>&#128264;</span>
+      <input type="range" id="volume" min="0" max="1" step="0.01" value="0.6">
+      <span>&#128266;</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const PHRASES = [
+    "I LOVE YOU","JE T'AIME","TE AMO","TI AMO",
+    "ICH LIEBE DICH","EU TE AMO","Я ТЕБЯ ЛЮБЛЮ",
+    "愛してる","사랑해","我爱你","أحبك",
+    "NAKUPENDA","NDAGUKUNDA","NGIYAKUTHANDA",
+    "IK HOU VAN JOU","JAG ÄLSKAR DIG",
+    "JEG ELSKER DEG","RAKASTAN SINUA",
+    "TE IUBESC","KOCHAM CIĘ","MILUJI TĚ",
+    "ĽÚBIM ŤA","SZERETLEK","SENI SEVIYORUM",
+    "Σ'ΑΓΑΠΩ","MAHAL KITA","AKU CINTA KAMU",
+    "ANH YÊU EM","ฉันรักคุณ","TÔI YÊU BẠN",
+    "MINÄ RAKASTAN SINUA","ES TEVI MĪLU",
+    "AŠ TAVE MYLIU","VOLIM TE","LJUBIM TE",
+    "OBICHAM TE","MƏN SƏNİ SEVİRƏM",
+    "אני אוהב אותך","دوستت دارم","मैं तुमसे प्यार करता हूँ",
+    "میں تم سے محبت کرتا ہوں","AMI TOMAKE BHALOBASHI",
+    "NAAN UNNAI KADHALIKKIREN","TULA PREM KARTE",
+    "NENU NINNU PREMISTUNNANU","MO NIFẸ RẸ",
+    "A HỤRỤ M GỊ N'ANYA","KE A GO RATA",
+    "WOON KU JECLAHAY","NINAKUPENDA",
+    "NDIYAKUTHANDA","NALINGI YO",
+    "NAGLIGI KITA","T'ESTIMO","TE QUIERO",
+    "TI VOGLIO BENE","MI AMAS VIN",
+    "RÁDA TĚ MILUJI","MILUJI ŤA",
+    "TAIM I'NGRA LEAT","AROHA AHU KI A KOE",
+    "OU TE ALOFA IA TE OE","MAHAL KITA",
+    "MO KÈ RẸ","NIMITZTLĀZOHTLA",
+    "INNAI UNNAI NESIKKIREN","ANA BEHIBAK",
+    "ANA BEHIBEK","KUV HLUB KOJ",
+    "MA ARMASTAN SIND","ES TEV MĪLU",
+    "TE QUIERO MUCHO","TE AMO MUITO",
+    "IK BEN VERLIEFD OP JOU","T'ESTIM",
+    "YA LYUBLYU TEBYA","AISHITERU",
+    "AI SHITERU","SUKI DESU","SARANGHAEYO",
+    "PREMA KARTA HOON","PREMA KARTHI HOON",
+    "MI TA STIMA BO","KE A GO RATA",
+    "NAKUPENDA SANA","NINALI KUYENDA",
+    "NDAGUKUNDA CYANE","MBOREH",
+    "MAHAL NA MAHAL KITA","UA HERE VAU IA OE",
+    "ALOHA WĀU IA ʻOE","MOHE KOE",
+    "ES TEV MĪLU","TË DUA","LUBIM TE",
+    "TE ADORO","MON AMOUR","MEIN LIEBE",
+    "ANH THƯƠNG EM","EM THƯƠNG ANH",
+    "CHAN RAK KHUN","PENG YOU","WO AI NI",
+    "SAHARA HOBI","AMI TOMAKE BHALOBASHI",
+    "NAKUPENDA SANA","I LOVE YOU FOREVER"
+  ];
+
+  const VIDEO_SOURCES = [
+    "/VID-20261129-WA0051.mp4",
+    "/VID-20261129-WA0048.mp4",
+    "/VID-20261121-WA0021.mp4",
+    "/VID-20261128-WA0042.mp4",
+    "/VID-20261128-WA0052.mp4",
+    "/VID-20261129-WA0008.mp4"
+  ];
+
+  const MUSIC_SOURCES = [
+    { name: "Pretty Girls - Joeboy",      src: "/Pretty Girls - Joeboy.mp3" },
+    { name: "Don't Have to Ask - Christopher Martin",     src: "/Don_t Have to Ask - Christopher Martin.mp3" }
+  ];
+
+  const area = document.getElementById("heartArea");
+  const footer = document.querySelector(".footer");
+  const measure = document.createElement("canvas").getContext("2d");
+
+  let completeTimer = null;
+  let builtSize = 0;
+
+  function shuffle(a) {
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = (Math.random() * (i + 1)) | 0;
+      const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function build() {
+    if (completeTimer) clearTimeout(completeTimer);
+    area.classList.remove("complete");
+    area.innerHTML = "";
+    footer.classList.remove("show");
+
+    const S = area.clientWidth || Math.min(window.innerWidth, window.innerHeight);
+    builtSize = S;
+
+    const STEPS = 260;
+    const raw = [];
+    for (let i = 0; i < STEPS; i++) {
+      const t = (i / STEPS) * Math.PI * 2;
+      const sn = Math.sin(t);
+      const x = 16 * sn * sn * sn;
+      const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      raw.push([x, y]);
+    }
+
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (let i = 0; i < raw.length; i++) {
+      const x = raw[i][0], y = raw[i][1];
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+    }
+
+    const midX = (minX + maxX) / 2;
+    const midY = (minY + maxY) / 2;
+    const spanX = maxX - minX;
+    const spanY = maxY - minY;
+    const scale = (S * 0.94) / spanX;
+    const cx = S / 2;
+    const cy = S / 2;
+
+    const poly = raw.map(function (p) {
+      return [cx + (p[0] - midX) * scale, cy + (p[1] - midY) * scale];
+    });
+
+    let heartArea = 0;
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i];
+      const b = poly[(i + 1) % poly.length];
+      heartArea += a[0] * b[1] - b[0] * a[1];
+    }
+    heartArea = Math.abs(heartArea) / 2;
+
+    const REF = 100;
+    measure.font = "700 " + REF + "px Arial, Helvetica, sans-serif";
+    const unitWidths = PHRASES.map(function (p) {
+      return measure.measureText(p).width / REF;
+    });
+    const totalK = unitWidths.reduce(function (a, b) { return a + b; }, 0);
+
+    let F = Math.sqrt((0.55 * heartArea) / totalK);
+    F = Math.max(6, Math.min(28, F));
+
+    const topY = cy - (spanY / 2) * scale;
+    const botY = cy + (spanY / 2) * scale;
+    const rowH = F * 1.55;
+    const rowCount = Math.max(4, Math.round((botY - topY) / rowH));
+    const rowStep = (botY - topY) / rowCount;
+
+    const segments = [];
+
+    for (let r = 0; r < rowCount; r++) {
+      const y = topY + (r + 0.5) * rowStep;
+      const hits = [];
+      for (let i = 0; i < poly.length; i++) {
+        const a = poly[i];
+        const b = poly[(i + 1) % poly.length];
+        if ((a[1] <= y && b[1] > y) || (b[1] <= y && a[1] > y)) {
+          const t = (y - a[1]) / (b[1] - a[1]);
+          hits.push(a[0] + t * (b[0] - a[0]));
+        }
+      }
+      hits.sort(function (m, n) { return m - n; });
+      for (let i = 0; i + 1 < hits.length; i += 2) {
+        const w = hits[i + 1] - hits[i];
+        if (w > F * 0.8) {
+          segments.push({ y: y, x1: hits[i], x2: hits[i + 1], width: w, words: [] });
+        }
+      }
+    }
+
+    if (!segments.length) return;
+
+    const totalSegW = segments.reduce(function (a, s) { return a + s.width; }, 0);
+    const ranges = [];
+    let acc = 0;
+    for (let i = 0; i < segments.length; i++) {
+      const start = acc;
+      acc += segments[i].width;
+      ranges.push({ start: start, end: acc });
+    }
+
+    const order = shuffle(PHRASES.map(function (_, i) { return i; }));
+    const items = order.map(function (phraseIndex) {
+      return { text: PHRASES[phraseIndex], w: unitWidths[phraseIndex] * F, f: F, x: cx, y: cy };
+    });
+
+    const totalWordW = items.reduce(function (a, it) { return a + it.w; }, 0);
+
+    let cursor = 0;
+    let walked = 0;
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      const mid = ((walked + it.w / 2) / totalWordW) * totalSegW;
+      walked += it.w;
+      while (cursor < ranges.length - 1 && mid > ranges[cursor].end) cursor++;
+      segments[cursor].words.push(it);
+    }
+
+    for (let s = 0; s < segments.length; s++) {
+      const seg = segments[s];
+      const ws = seg.words;
+      if (!ws.length) continue;
+      let sum = 0;
+      for (let i = 0; i < ws.length; i++) sum += ws[i].w;
+      if (sum > seg.width) {
+        const k = Math.max(0.45, seg.width / sum);
+        for (let i = 0; i < ws.length; i++) {
+          ws[i].w *= k;
+          ws[i].f *= k;
+        }
+        sum = 0;
+        for (let i = 0; i < ws.length; i++) sum += ws[i].w;
+      }
+      let x;
+      let gap;
+      if (ws.length === 1) {
+        x = seg.x1 + (seg.width - sum) / 2;
+        gap = 0;
+      } else {
+        x = seg.x1;
+        gap = (seg.width - sum) / (ws.length - 1);
+      }
+      for (let i = 0; i < ws.length; i++) {
+        ws[i].x = x + ws[i].w / 2;
+        ws[i].y = seg.y;
+        x += ws[i].w + gap;
+      }
+    }
+
+    const frag = document.createDocumentFragment();
+    let placed = 0;
+
+    for (let s = 0; s < segments.length; s++) {
+      const ws = segments[s].words;
+      for (let i = 0; i < ws.length; i++) {
+        const it = ws[i];
+        const el = document.createElement("span");
+        el.className = "word" + (placed % 4 === 0 ? " alt" : "");
+        el.textContent = it.text;
+        el.style.fontSize = it.f.toFixed(2) + "px";
+        el.style.setProperty("--x", (it.x - cx).toFixed(1) + "px");
+        el.style.setProperty("--y", (it.y - cy).toFixed(1) + "px");
+        const angle = Math.random() * Math.PI * 2;
+        const dist = S * (0.75 + Math.random() * 0.9);
+        el.style.setProperty("--sx", (Math.cos(angle) * dist).toFixed(0) + "px");
+        el.style.setProperty("--sy", (Math.sin(angle) * dist).toFixed(0) + "px");
+        el.style.setProperty("--rot", (Math.random() * 120 - 60).toFixed(0) + "deg");
+        el.style.setProperty("--delay", (placed * 0.02 + Math.random() * 0.25).toFixed(2) + "s");
+        el.style.setProperty("--pulse", (-Math.random() * 3.4).toFixed(2) + "s");
+        frag.appendChild(el);
+        placed++;
+      }
+    }
+
+    area.appendChild(frag);
+
+    const lastDelay = (placed - 1) * 0.02 + 0.25;
+    completeTimer = setTimeout(function () {
+      area.classList.add("complete");
+      footer.classList.add("show");
+    }, (lastDelay + 2.4) * 1000 + 250);
+  }
+
+  function createParticles() {
+    const scene = document.querySelector(".scene");
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 60; i++) {
+      const p = document.createElement("div");
+      p.className = "particle";
+      p.style.left = (Math.random() * 100) + "%";
+      p.style.animationDelay = (Math.random() * 9) + "s";
+      p.style.animationDuration = (6 + Math.random() * 8) + "s";
+      p.style.transform = "scale(" + (0.5 + Math.random()) + ")";
+      frag.appendChild(p);
+    }
+    scene.appendChild(frag);
+  }
+
+  function createVideoCollage() {
+    const collage = document.getElementById("videoCollage");
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < VIDEO_SOURCES.length; i++) {
+      const v = document.createElement("video");
+      v.src = VIDEO_SOURCES[i];
+      v.muted = true;
+      v.autoplay = true;
+      v.loop = true;
+      v.playsInline = true;
+      v.preload = "auto";
+      v.setAttribute("muted", "");
+      v.setAttribute("playsinline", "");
+      v.setAttribute("webkit-playsinline", "");
+      frag.appendChild(v);
+      const attempt = v.play();
+      if (attempt && attempt.catch) attempt.catch(function () {});
+    }
+    collage.appendChild(frag);
+  }
+
+  function initMusicPlayer() {
+    const menuToggle = document.getElementById("menuToggle");
+    const menuPanel = document.getElementById("menuPanel");
+    const trackList = document.getElementById("trackList");
+    const playPauseBtn = document.getElementById("playPause");
+    const nowPlaying = document.getElementById("nowPlaying");
+    const volumeSlider = document.getElementById("volume");
+
+    const audio = new Audio();
+    audio.preload = "auto";
+    audio.volume = parseFloat(volumeSlider.value);
+
+    let currentIndex = -1;
+    let autoplayBlocked = false;
+    let gestureBound = false;
+
+    function updatePlayPause() {
+      playPauseBtn.innerHTML = audio.paused ? "&#9654;" : "&#10074;&#10074;";
+    }
+
+    function clearHint() {
+      menuToggle.classList.remove("hint");
+      autoplayBlocked = false;
+    }
+
+    function bindGestureUnlock() {
+      if (gestureBound) return;
+      gestureBound = true;
+
+      const unlock = function () {
+        document.removeEventListener("pointerdown", unlock);
+        document.removeEventListener("keydown", unlock);
+        document.removeEventListener("touchstart", unlock);
+        gestureBound = false;
+
+        if (!audio.src) return;
+        if (!audio.paused) { clearHint(); return; }
+
+        const attempt = audio.play();
+        if (attempt && attempt.then) {
+          attempt.then(clearHint).catch(function () {});
+        } else {
+          clearHint();
+        }
+      };
+
+      document.addEventListener("pointerdown", unlock);
+      document.addEventListener("keydown", unlock);
+      document.addEventListener("touchstart", unlock);
+    }
+
+    function selectTrack(index, autoplay) {
+      if (index < 0 || index >= MUSIC_SOURCES.length) return;
+      currentIndex = index;
+      audio.src = MUSIC_SOURCES[index].src;
+      nowPlaying.textContent = MUSIC_SOURCES[index].name;
+
+      const children = trackList.children;
+      for (let i = 0; i < children.length; i++) {
+        children[i].classList.toggle("active", i === index);
+      }
+
+      if (autoplay) {
+        const attempt = audio.play();
+        if (attempt && attempt.catch) {
+          attempt.catch(function () {
+            autoplayBlocked = true;
+            menuToggle.classList.add("hint");
+            bindGestureUnlock();
+          });
+        }
+      }
+
+      updatePlayPause();
+    }
+
+    for (let i = 0; i < MUSIC_SOURCES.length; i++) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "track-item";
+      btn.textContent = MUSIC_SOURCES[i].name;
+      btn.addEventListener("click", (function (idx) {
+        return function () { selectTrack(idx, true); };
+      })(i));
+      trackList.appendChild(btn);
+    }
+
+    menuToggle.addEventListener("click", function () {
+      const isOpen = menuPanel.classList.toggle("open");
+      menuToggle.classList.toggle("active", isOpen);
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".music-widget")) {
+        menuPanel.classList.remove("open");
+        menuToggle.classList.remove("active");
+      }
+    });
+
+    playPauseBtn.addEventListener("click", function () {
+      if (!audio.src) {
+        if (MUSIC_SOURCES.length) selectTrack(0, true);
+        return;
+      }
+      if (audio.paused) {
+        const attempt = audio.play();
+        if (attempt && attempt.catch) attempt.catch(function () {
+          autoplayBlocked = true;
+          menuToggle.classList.add("hint");
+          bindGestureUnlock();
+        });
+      } else {
+        audio.pause();
+      }
+    });
+
+    audio.addEventListener("play", function () {
+      clearHint();
+      updatePlayPause();
+    });
+
+    audio.addEventListener("pause", updatePlayPause);
+
+    audio.addEventListener("ended", function () {
+      if (currentIndex >= 0 && currentIndex < MUSIC_SOURCES.length - 1) {
+        selectTrack(currentIndex + 1, true);
+      } else {
+        updatePlayPause();
+      }
+    });
+
+    volumeSlider.addEventListener("input", function () {
+      audio.volume = parseFloat(volumeSlider.value);
+    });
+
+    if (MUSIC_SOURCES.length) {
+      selectTrack(0, true);
+      if (audio.paused) {
+        bindGestureUnlock();
+      }
+    }
+
+    updatePlayPause();
+  }
+
+  createVideoCollage();
+  createParticles();
+  build();
+  initMusicPlayer();
+
+  let resizeTimer = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      if (Math.abs(area.clientWidth - builtSize) > 40) build();
+    }, 320);
+  });
+})();
+</script>
+
+</body>
+</html>
